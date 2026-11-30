@@ -127,3 +127,9 @@ body .btn.btn-outline, body .btn.btn-ghost { background: transparent !important;
 /* Spacing between the carried-over sections and the original ones */
 .yn { padding-block: clamp(64px, 8vw, 110px) clamp(40px, 5vw, 70px) !important; }
 .ym { padding-block: clamp(40px, 5vw, 70px) clamp(60px, 7vw, 100px) !important; }
+:root { --hero-bg: #221e19; }
+@media (max-width: 900px) {
+  .hero-art { aspect-ratio: 3 / 2 !important; }
+  .plate-photo { aspect-ratio: 3 / 2 !important; }
+  .plate-photo img { height: 100% !important; transform: none !important; }
+}

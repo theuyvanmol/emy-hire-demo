@@ -15,7 +15,7 @@
       steps.style.setProperty('--road', road.toFixed(3));
       items.forEach((li, i) => li.classList.toggle('done', road >= i / (items.length - 1) - 0.001));
     }
-    if (!reduce.matches) for (const img of plates) {
+    if (!reduce.matches && innerWidth > 900) for (const img of plates) {
       const r = img.parentElement.getBoundingClientRect();
       if (r.bottom < 0 || r.top > vh) continue;
       img.style.transform = `translate3d(0, ${(-clamp((vh - r.top) / (vh + r.height)) * 15).toFixed(2)}%, 0)`;

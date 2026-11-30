@@ -8,8 +8,8 @@
     '#demo-switch a:hover{background:#ffffff1f}' +
     '#demo-switch a[aria-current=page]{background:#00b4ff;color:#111}' +
     '#demo-switch .ds-home{color:#bbb}' +
-    '#demo-switch button{background:none;border:0;color:#888;font:inherit;padding:8px 10px;cursor:pointer;border-radius:999px}#demo-switch button:hover{color:#fff}' +
-    '#demo-switch.min a:not(.ds-home){display:none}' +
+    '#demo-switch button{background:none;border:0;color:#bbb;font:inherit;font-size:16px;line-height:1;min-width:36px;min-height:32px;padding:6px 10px;cursor:pointer;border-radius:999px}#demo-switch button:hover{color:#fff}' +
+    '#demo-switch.min a{display:none}#demo-switch .ds-cur{display:none;padding:8px 4px 8px 12px;color:#fff}#demo-switch.min .ds-cur{display:inline}' +
     '@media(max-width:480px){#demo-switch{bottom:10px;right:10px;font-size:12px}#demo-switch a{padding:7px 10px}}';
   var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
   var bar = document.createElement('nav');
@@ -18,12 +18,17 @@
   function link(n) {
     return '<a href="/demo-' + n + rest + location.search + location.hash + '"' + (n === cur ? ' aria-current="page"' : '') + '>Demo ' + n + '</a>';
   }
-  bar.innerHTML = '<a class="ds-home" href="/">← All demos</a>' + link('1') + link('2') +
+  bar.innerHTML = '<span class="ds-cur">Demo ' + cur + '</span><a class="ds-home" href="/">← All demos</a>' + link('1') + link('2') +
     '<button type="button" aria-label="Minimise switcher" title="Minimise">–</button>';
-  bar.querySelector('button').addEventListener('click', function () {
-    var min = bar.classList.toggle('min');
-    this.textContent = min ? '+' : '–';
-    this.setAttribute('aria-label', min ? 'Expand switcher' : 'Minimise switcher');
-  });
+  var toggle = bar.querySelector('button');
+  function setMin(min) {
+    bar.classList.toggle('min', min);
+    toggle.textContent = min ? '+' : '–';
+    toggle.setAttribute('aria-label', min ? 'Show demo switcher' : 'Minimise switcher');
+    toggle.setAttribute('aria-expanded', String(!min));
+  }
+  toggle.addEventListener('click', function () { setMin(!bar.classList.contains('min')); });
+  // On phones start small so it never covers page buttons.
+  setMin(matchMedia('(max-width: 700px)').matches);
   document.body.appendChild(bar);
 })();

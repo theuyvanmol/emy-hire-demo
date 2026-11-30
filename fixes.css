@@ -69,3 +69,68 @@ html { scroll-padding-top: 84px; }
   .info-cards { grid-template-columns: repeat(2, 1fr); }
   .contact-list > div { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* ==========================================================================
+   7. Mobile (≤ 700px)
+   ========================================================================== */
+@media (max-width: 900px) {
+  /* Hero: full photo across the top at its own 16:10 shape, copy underneath.
+     Stops the wide photos being cut to a thin slice on a tall phone screen. */
+  .hero, body .hero { min-height: 0 !important; display: flex; flex-direction: column; background: var(--hero-bg, #242424) !important; overflow: hidden; }
+  .hero::after, .hero::before, .hero-cut, .hero-art::after, .hero-art::before { display: none !important; }
+  .hero-art { position: relative !important; inset: auto !important; z-index: 0 !important; width: 100%; aspect-ratio: 16 / 10; flex: none; }
+  .hero-art .hero-images, .hero-images { position: absolute !important; inset: 0 !important; height: 100% !important; width: 100% !important; bottom: 0 !important; }
+  .hero-art .hero-photo, .hero-photo {
+    width: 100% !important; height: 100% !important; left: 0 !important; top: 0 !important;
+    object-fit: cover !important; object-position: center !important;
+    scale: 1 !important; translate: none !important; mask-image: none !important; -webkit-mask-image: none !important;
+  }
+  .hero-images::after { content: ""; position: absolute; inset: auto 0 0; height: 34%; z-index: 2; pointer-events: none;
+    background: linear-gradient(0deg, var(--hero-bg, #242424), transparent); }
+  .hero-inner, body .hero-inner { min-height: 0 !important; padding: 6px 0 92px !important; align-content: start !important; display: block !important; }
+  .hero-copy { max-width: 100% !important; margin-top: -18px; position: relative; z-index: 3; }
+  .hero h1 { font-size: clamp(2.5rem, 11vw, 3.4rem) !important; }
+  .hero .exhibit-down { bottom: 22px !important; left: 0 !important; }
+  .hero-playback { bottom: 22px !important; right: 0 !important; }
+  .hero .actions .btn { min-height: 48px; }
+
+  /* Comfortable tap targets for small text links (≥ 44px tall) */
+  .brand { display: inline-flex !important; align-items: center; min-height: 44px; }
+  .breadcrumbs a, .plain-link, .official-link, .project-links a,
+  .footer-menu a, .footer-contact a, .footer-bottom a, .social-links a, .footer-info a,
+  .contact-list a, .news-preview a, .yn-head a, .yp-head a {
+    display: inline-flex !important; align-items: center; min-height: 44px;
+  }
+  .footer-menu { row-gap: 0 !important; }
+  .project-links { display: grid !important; gap: 0 !important; }
+}
+
+/* 8. Images keep their own shape on phones (no cropping into tall frames) */
+.info-cards a { aspect-ratio: 3 / 2 !important; }
+.info-photo { aspect-ratio: 3 / 2 !important; }
+@media (max-width: 900px) {
+  /* "Dig. Move. Lift." — no pinned zoom on phones; photo at 3:2, text below */
+  .expansion { min-height: 0 !important; }
+  .expansion-stage { position: relative !important; height: auto !important; display: block !important; overflow: visible !important; }
+  .expansion-intro { position: static !important; opacity: 1 !important; transform: none !important; width: auto !important; padding: 44px var(--space, 18px) 26px !important; }
+  .expansion-frame { position: relative !important; inset: auto !important; width: 100% !important; height: auto !important; border-radius: 0 !important; overflow: visible !important; clip-path: none !important; }
+  .expansion-frame::before, .expansion-frame::after { display: none !important; }
+  .expansion-frame > img { position: static !important; display: block; width: 100% !important; height: auto !important; aspect-ratio: 3 / 2; object-fit: cover; transform: none !important; scale: 1 !important; }
+  .expansion-copy { position: static !important; opacity: 1 !important; transform: none !important; inset: auto !important; padding: 22px var(--space, 18px) 48px !important; }
+  .expansion-copy h2 { font-size: clamp(2.6rem, 12vw, 3.6rem) !important; }
+
+  /* News previews, gallery and cards: full photo */
+  .news-preview img { aspect-ratio: 3 / 2 !important; height: auto !important; width: 100% !important; }
+  .support-card img, .photo-trigger img { aspect-ratio: 3 / 2 !important; height: auto !important; }
+  .fleet-plate img, .featured-photo img, .hire-photo img { aspect-ratio: 3 / 2; height: auto !important; }
+}
+@media (max-width: 900px) {
+  .expansion-copy h2 span { transform: none !important; display: block; }
+  .expansion-copy p { margin-top: 10px; }
+}
+
+@media (max-width: 900px) {
+  /* About banner: photo full width at 3:2, copy below */
+  .team-exhibit { display: block !important; }
+  .team-exhibit > img { width: 100% !important; height: auto !important; aspect-ratio: 3 / 2; object-fit: cover; position: static !important; }
+}
