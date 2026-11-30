@@ -1,7 +1,7 @@
 /* ==========================================================================
    Demo 2 — "Yard" identity. Shared by every Demo 2 page.
-   Palette from a working site: tarmac, hoarding green, concrete, aggregate,
-   machine yellow. Type: Bitter (slab, data-plate feel) + Fira Sans (signage).
+   Palette built on the EMY logo blue (#39b4ff): deep brand navy, logo blue,
+   cool concrete greys. Machine yellow only appears in the photography. Type: Bitter (slab, data-plate feel) + Fira Sans (signage).
    ========================================================================== */
 
 @font-face { font-family: "Bitter"; src: url("/demo-2/assets/fonts/bitter-var.woff") format("woff"); font-weight: 300 900; font-display: swap; }
@@ -10,20 +10,20 @@
 @font-face { font-family: "Fira Sans"; src: url("/demo-2/assets/fonts/fira-SemiBold.woff") format("woff"); font-weight: 600 700; font-display: swap; }
 
 :root {
-  --tarmac: #1e2220;
-  --hoarding: #2b4536;
-  --hoarding-deep: #22382c;
-  --concrete: #e9eae6;
-  --aggregate: #cfcbbf;
-  --yellow: #f2b200;
-  --yellow-hover: #ffc629;
-  --text: #1e2220;
-  --muted: #5b625d;
-  --line: #1e22201f;
+  --tarmac: #0c1f2e;
+  --hoarding: #11314b;
+  --hoarding-deep: #0d2840;
+  --concrete: #eef2f5;
+  --aggregate: #d9e3ea;
+  --yellow: #39b4ff;
+  --yellow-hover: #6cc8ff;
+  --text: #0c1f2e;
+  --muted: #52616d;
+  --line: #0c1f2e1f;
   --exhibit-ink: var(--tarmac);
   --exhibit-paper: var(--concrete);
   --cyan: var(--yellow);
-  --accent: #8a6500;
+  --accent: #0a6fa8;
   --photo-blue: var(--yellow);
   --space: min(5.5vw, 88px);
   --display: "Bitter", Georgia, serif;
@@ -62,18 +62,18 @@ h1 em, h2 em, h3 em { display: inline !important; color: inherit !important; fon
 body .btn-outline, body .btn-ghost, body .btn.btn-ghost {
   background: transparent !important; color: inherit !important; box-shadow: inset 0 0 0 1.5px currentColor !important;
 }
-body .btn-outline:hover, body .btn-ghost:hover { background: #1e22200f !important; }
+body .btn-outline:hover, body .btn-ghost:hover { background: #0c1f2e0f !important; }
 .plain-link { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; font-weight: 500; }
 
 /* ---------- Header ---------- */
 .yard-mast, body:has(.hero) .yard-mast {
-  position: sticky; top: 0; z-index: 50; background: var(--tarmac) !important; color: #f3f3ef;
+  position: sticky; top: 0; z-index: 50; background: var(--tarmac) !important; color: #f2f6f9;
   border-bottom: 1px solid #ffffff14; box-shadow: none; margin: 0 !important;
 }
 .yard-mast .mast-inner { display: flex !important; align-items: center; justify-content: space-between; gap: 28px; min-height: 70px; }
 .yard-mast .brand img { width: clamp(132px, 12vw, 172px); height: auto; display: block; }
 .yard-mast #site-nav { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 34px); margin-right: auto; margin-left: clamp(16px, 3vw, 48px); }
-.yard-mast #site-nav > a, .yard-mast summary { font-weight: 500; font-size: .98rem; white-space: nowrap; color: #dfe1dc; cursor: pointer; padding-block: 6px; border-bottom: 2px solid transparent; }
+.yard-mast #site-nav > a, .yard-mast summary { font-weight: 500; font-size: .98rem; white-space: nowrap; color: #dbe4ec; cursor: pointer; padding-block: 6px; border-bottom: 2px solid transparent; }
 .yard-mast #site-nav > a:hover, .yard-mast summary:hover, .yard-mast details[open] summary { color: #fff; border-bottom-color: var(--yellow); }
 .yard-mast summary { list-style: none; }
 .yard-mast summary::-webkit-details-marker { display: none; }
@@ -84,9 +84,9 @@ body .btn-outline:hover, body .btn-ghost:hover { background: #1e22200f !importan
   padding: 28px max(var(--space), calc((100% - 1400px) / 2)) 34px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 28px;
   box-shadow: 0 30px 60px -20px #000a; border-radius: 0 !important;
 }
-.yard-mast .mega a { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #ffffff12; color: #dfe1dc; font-size: .97rem; }
+.yard-mast .mega a { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #ffffff12; color: #dbe4ec; font-size: .97rem; }
 .yard-mast .mega a:hover { color: var(--yellow); }
-.yard-mast .mega a small { color: #8f958f; font-variant-numeric: tabular-nums; }
+.yard-mast .mega a small { color: #8ea2b3; font-variant-numeric: tabular-nums; }
 .yard-mast .mega .mega-all { grid-column: 1 / -1; border: 0; margin-top: 10px; color: var(--yellow); font-weight: 600; justify-content: flex-start; }
 .yard-mast .mast-actions { display: flex; align-items: center; gap: 18px; }
 .yard-mast .mast-call { font-weight: 600; font-variant-numeric: tabular-nums; color: #fff; white-space: nowrap; }
@@ -108,7 +108,7 @@ body .btn-outline:hover, body .btn-ghost:hover { background: #1e22200f !importan
 @media (max-width: 520px) { .yard-mast .mast-actions .btn { display: none; } .yard-mast .mega { grid-template-columns: 1fr; } }
 
 /* ---------- Footer ---------- */
-.yard-footer { background: var(--tarmac); color: #cfd2cc; padding: clamp(56px, 8vw, 110px) 0 28px; font-size: .97rem; }
+.yard-footer { background: var(--tarmac); color: #c9d5df; padding: clamp(56px, 8vw, 110px) 0 28px; font-size: .97rem; }
 .yard-footer a:hover { color: var(--yellow); }
 .yard-footer .foot-top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; padding-bottom: clamp(40px, 6vw, 72px); border-bottom: 1px solid #ffffff1a; }
 .yard-footer .foot-top h2 { color: #fff; font-size: clamp(2.2rem, 4.6vw, 4.2rem); margin: 0; max-width: 14ch; }
@@ -121,7 +121,7 @@ body .btn-outline:hover, body .btn-ghost:hover { background: #1e22200f !importan
 .yard-footer .foot-links { columns: 2; column-gap: 28px; }
 .yard-footer .foot-links a { display: block; padding: 4px 0; break-inside: avoid; }
 .yard-footer address { font-style: normal; line-height: 1.6; }
-.yard-footer .foot-base { display: flex; flex-wrap: wrap; gap: 10px 26px; padding-top: 22px; border-top: 1px solid #ffffff1a; color: #8f958f; font-size: .9rem; }
+.yard-footer .foot-base { display: flex; flex-wrap: wrap; gap: 10px 26px; padding-top: 22px; border-top: 1px solid #ffffff1a; color: #8ea2b3; font-size: .9rem; }
 .yard-footer .foot-base .to-top { margin-left: auto; }
 .yard-footer .brand img { width: 150px; }
 @media (max-width: 800px) { .yard-footer .foot-top, .yard-footer .foot-grid { grid-template-columns: 1fr; } .yard-footer .foot-base .to-top { margin-left: 0; } }
@@ -131,7 +131,7 @@ dialog#quote {
   border: 0; border-radius: 4px; width: min(620px, calc(100% - 28px)); max-height: 92dvh; padding: clamp(22px, 3.5vw, 36px);
   background: var(--concrete); color: var(--text); box-shadow: 0 40px 80px -20px #000c;
 }
-dialog#quote::backdrop { background: #1e2220d9; backdrop-filter: blur(3px); }
+dialog#quote::backdrop { background: #0c1f2ed9; backdrop-filter: blur(3px); }
 dialog#quote[open] { animation: dlg .38s var(--ease-out); }
 @keyframes dlg { from { opacity: 0; translate: 0 18px; } }
 .dialog-heading { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
@@ -142,10 +142,10 @@ dialog#quote[open] { animation: dlg .38s var(--ease-out); }
 .quote-fields label { display: grid; gap: 6px; font-weight: 500; font-size: .93rem; }
 .quote-fields label:last-child { grid-column: 1 / -1; }
 .quote-fields input, .quote-fields textarea, .filters input, .filters select, .info-page input {
-  font: 400 1rem var(--body); padding: 11px 12px; min-height: 46px; border: 1.5px solid #1e222033; border-radius: 3px; background: #fff; color: var(--text); width: 100%;
+  font: 400 1rem var(--body); padding: 11px 12px; min-height: 46px; border: 1.5px solid #0c1f2e33; border-radius: 3px; background: #fff; color: var(--text); width: 100%;
 }
 .quote-fields textarea { min-height: 120px; resize: vertical; }
-.quote-fields input:focus, .quote-fields textarea:focus { border-color: var(--tarmac); outline: none; box-shadow: 0 0 0 3px #f2b20066; }
+.quote-fields input:focus, .quote-fields textarea:focus { border-color: var(--tarmac); outline: none; box-shadow: 0 0 0 3px #39b4ff66; }
 .quote-list { padding: 0; list-style: none; display: grid; gap: 6px; }
 .quote-list li { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 8px 8px 8px 12px; border-radius: 3px; font-weight: 500; }
 .quote-list button { background: none; border: 1.5px solid var(--line); border-radius: 3px; padding: 4px 9px; cursor: pointer; font: 500 .85rem var(--body); }
@@ -154,9 +154,9 @@ dialog#quote[open] { animation: dlg .38s var(--ease-out); }
 /* ==========================================================================
    Inner pages (catalogue, product, about, contact) — re-skin of shared markup
    ========================================================================== */
-.page-head, body .page-head { background: var(--hoarding) !important; color: #f3f3ef !important; padding-block: clamp(36px, 6vw, 80px) clamp(30px, 4vw, 54px) !important; border: 0 !important; }
+.page-head, body .page-head { background: var(--hoarding) !important; color: #f2f6f9 !important; padding-block: clamp(36px, 6vw, 80px) clamp(30px, 4vw, 54px) !important; border: 0 !important; }
 .page-head h1 { font-size: clamp(2.6rem, 6vw, 5.2rem) !important; margin: .2em 0 0 !important; color: #fff !important; }
-.breadcrumbs, .breadcrumbs a { color: #c9d3cc !important; font-size: .93rem; }
+.breadcrumbs, .breadcrumbs a { color: #c3d3e0 !important; font-size: .93rem; }
 .breadcrumbs a { text-decoration: underline; text-underline-offset: 3px; }
 .catalogue-studio, .product-studio, main { background: var(--concrete) !important; }
 
@@ -166,7 +166,7 @@ dialog#quote[open] { animation: dlg .38s var(--ease-out); }
 .filters label { font-weight: 500 !important; }
 .catalogue-grid { gap: 18px !important; }
 .catalogue-card { background: #fff !important; border: 0 !important; border-radius: 4px !important; overflow: hidden; box-shadow: 0 1px 0 #0000000f; transition: box-shadow .25s, translate .25s; }
-.catalogue-card:hover { translate: 0 -3px; box-shadow: 0 16px 30px -18px #1e222066; }
+.catalogue-card:hover { translate: 0 -3px; box-shadow: 0 16px 30px -18px #0c1f2e66; }
 .catalogue-card .card-media { background: #fff !important; }
 .catalogue-card .card-caption { background: #fff !important; border-top: 3px solid var(--concrete); }
 .catalogue-card .card-caption span:first-child { color: var(--muted); font-size: .85rem; text-transform: none !important; letter-spacing: 0 !important; }
