@@ -5,7 +5,7 @@ Static site, no build step.
 - `/`        → picker page (choose a demo)
 - `/demo-1/` → Industrial design
 - `/demo-2/` → Sepia design
-- `/demo-3/` → Immersive design (parallax photography, diggers by weight)
+- `/demo-3/` → Showroom design (light, product-led, full-screen photo hero)
 
 Every demo page has a small switcher in the bottom-right corner to jump between demos
 (it keeps you on the same page) or go back to the picker.
