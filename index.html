@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMY Hire — Design Preview</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/demo-1/assets/logo.svg">
+<style>
+@font-face{font-family:"Instrument Sans";src:url("/demo-1/assets/instrument-sans.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Barlow Semi Condensed";src:url("/demo-1/assets/barlow-semi-800.woff2") format("woff2");font-weight:800;font-display:swap}
+:root{--ink:#1d1d1d;--cyan:#00b4ff;--muted:#a9a9a9}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(1200px 600px at 80% -10%,#00b4ff22,transparent 60%),var(--ink);color:#fff;font-family:"Instrument Sans",Arial,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto;padding:44px 0 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:clamp(40px,7vw,80px)}
+header img{width:180px;height:auto}
+.tag{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid #ffffff2e;padding:6px 12px;border-radius:999px}
+h1{font-family:"Barlow Semi Condensed",Arial,sans-serif;font-weight:800;font-size:clamp(2.6rem,6vw,5rem);line-height:1;letter-spacing:.01em;margin:0 0 14px}
+h1 span{color:var(--cyan)}
+.lede{color:#cfcfcf;font-size:clamp(1rem,1.6vw,1.2rem);max-width:52ch;margin:0 0 44px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,32px)}
+.card{display:flex;flex-direction:column;background:#262626;border:1px solid #ffffff1f;border-radius:14px;overflow:hidden;transition:transform .35s cubic-bezier(.22,.7,.25,1),border-color .35s,box-shadow .35s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 20px 40px #0008}
+.card:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+.thumb{position:relative;aspect-ratio:960/520;overflow:hidden;background:#333}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.22,.7,.25,1)}
+.card:hover .thumb img{transform:scale(1.04)}
+.num{position:absolute;top:14px;left:14px;background:var(--cyan);color:#111;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h2{font-family:"Barlow Semi Condensed",Arial,sans-serif;font-weight:800;font-size:clamp(1.7rem,2.6vw,2.3rem);line-height:1;margin:0}
+.body p{margin:0;color:#c4c4c4}
+.swatches{display:flex;gap:6px;margin-top:4px}
+.swatches i{width:22px;height:22px;border-radius:50%;border:1px solid #ffffff33}
+.cta{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;font-weight:700}
+.cta b{background:var(--cyan);color:#111;padding:11px 20px;border-radius:999px;transition:background .2s}
+.card:hover .cta b{background:#fff}
+footer{margin-top:48px;color:#8a8a8a;font-size:.85rem}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header img{width:140px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="/demo-1/assets/logo.svg" alt="EMY Hire">
+    <span class="tag">Design preview</span>
+  </header>
+
+  <h1>Choose a <span>design</span></h1>
+  <p class="lede">Two directions for the new EMY Hire website. Pick one to explore the full site — homepage, equipment catalogue and every product page.</p>
+
+  <div class="grid">
+    <a class="card" href="/demo-1/">
+      <div class="thumb">
+        <span class="num">Demo 1</span>
+        <img src="/previews/demo-1.webp" alt="Preview of Demo 1: cool grey industrial design" width="960" height="520">
+      </div>
+      <div class="body">
+        <h2>Industrial</h2>
+        <p>Cool steel greys with full-colour photography. Crisp, modern and technical.</p>
+        <div class="swatches" aria-hidden="true"><i style="background:#262626"></i><i style="background:#e6e9ec"></i><i style="background:#00b4ff"></i><i style="background:#f2c200"></i></div>
+        <div class="cta"><span>View the site</span><b>Open Demo 1 →</b></div>
+      </div>
+    </a>
+
+    <a class="card" href="/demo-2/">
+      <div class="thumb">
+        <span class="num">Demo 2</span>
+        <img src="/previews/demo-2.webp" alt="Preview of Demo 2: warm sepia design" width="960" height="520">
+      </div>
+      <div class="body">
+        <h2>Sepia</h2>
+        <p>Warm parchment tones with sepia-treated artwork. Heritage feel, softer and editorial.</p>
+        <div class="swatches" aria-hidden="true"><i style="background:#2a2520"></i><i style="background:#e8dfd2"></i><i style="background:#00b4ff"></i><i style="background:#c8a46a"></i></div>
+        <div class="cta"><span>View the site</span><b>Open Demo 2 →</b></div>
+      </div>
+    </a>
+  </div>
+
+  <footer>Use the switcher at the bottom of any demo page to jump between designs or come back here.</footer>
+</div>
+</body>
+</html>
