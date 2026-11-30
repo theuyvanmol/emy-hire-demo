@@ -22,13 +22,16 @@ document.addEventListener('keydown', event => {
 for (const link of all('a', nav)) link.addEventListener('click', closeMenus);
 
 const quote = one('#quote');
+const quoteForm = one('#quote-form');
+const inlineQuote = one('[data-inline-quote]');
+if (inlineQuote) inlineQuote.append(quoteForm);
 const quoteKey = 'emy-industrial-v2-quote';
 let selected = [];
 try { selected = JSON.parse(localStorage.getItem(quoteKey) || '[]'); } catch {}
 if (!Array.isArray(selected)) selected = [];
 function updateQuote() {
   try { localStorage.setItem(quoteKey, JSON.stringify(selected)); } catch {}
-  const list = one('.quote-list', quote);
+  const list = one('.quote-list', quoteForm);
   list.replaceChildren();
   for (const title of selected) {
     const row = document.createElement('li');
@@ -39,7 +42,7 @@ function updateQuote() {
     remove.addEventListener('click', () => {
       selected = selected.filter(item => item !== title);
       updateQuote();
-      (one('button', list) || one('input', quote)).focus();
+      (one('button', list) || one('input', quoteForm)).focus();
     });
     row.append(document.createTextNode(title), remove);
     list.append(row);
@@ -53,25 +56,54 @@ for (const button of all('[data-quote]')) button.addEventListener('click', () =>
   const value = button.dataset.quote;
   if (value && !selected.includes(value)) selected.push(value);
   updateQuote();
-  one('[data-draft]', quote).hidden = true;
-  if (!quote.open) quote.showModal();
+  one('[data-draft]', quoteForm).hidden = true;
+  if (inlineQuote) { quoteForm.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' }); one('input', quoteForm).focus({ preventScroll: true }); }
+  else if (!quote.open) quote.showModal();
 });
-one('[data-close]', quote).addEventListener('click', () => quote.close());
-one('#quote-form').addEventListener('submit', event => {
+one('[data-close]', quoteForm).addEventListener('click', () => quote.open && quote.close());
+one('#quote-form').addEventListener('submit', async event => {
   event.preventDefault();
-  const lines = [...new FormData(event.target)].filter(([, value]) => value.trim()).map(([name, value]) => name + ': ' + value);
-  if (selected.length) lines.unshift('Selected equipment: ' + selected.join(', '));
-  const body = lines.join('\n');
-  const panel = one('[data-draft]', quote);
-  const email = one('[data-email]', panel);
-  one('textarea', panel).value = body;
-  email.href = 'mailto:sales@emyhire.co.uk?subject=Hire%20enquiry&body=' + encodeURIComponent(body);
-  panel.hidden = false;
-  email.focus();
+  const form = event.target;
+  const status = one('.quote-status', form);
+  const panel = one('[data-draft]', form);
+  const submit = one('button[type=submit]', form);
+  const show = (text, state) => { status.hidden = false; status.textContent = text; status.dataset.state = state || ''; };
+  if (!form.reportValidity()) return;
+  const data = Object.fromEntries(new FormData(form));
+  data.items = selected;
+  data.page = location.pathname;
+  submit.disabled = true;
+  show('Sending…');
+  let fallback = false;
+  try {
+    const response = await fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    const result = await response.json().catch(() => ({}));
+    if (response.ok && result.ok) {
+      show('Thanks — your enquiry has been sent. The hire team will be in touch shortly.', 'ok');
+      selected = []; updateQuote(); form.reset();
+    } else if (result.fallback || response.status >= 500) {
+      fallback = true;
+    } else {
+      show(result.error || 'Please check the form and try again.', 'error');
+    }
+  } catch { fallback = true; }
+  submit.disabled = false;
+  if (fallback) {
+    status.hidden = true;
+    const labels = { name: 'Name', email: 'Email', phone: 'Phone', postcode: 'Project postcode', start: 'Hire start', details: 'Details' };
+    const lines = Object.entries(labels).filter(([key]) => String(data[key] || '').trim()).map(([key, label]) => label + ': ' + data[key]);
+    if (selected.length) lines.unshift('Selected equipment: ' + selected.join(', '));
+    const body = lines.join('\n');
+    one('textarea', panel).value = body;
+    const email = one('[data-email]', panel);
+    email.href = 'mailto:sales@emyhire.co.uk?subject=Hire%20enquiry&body=' + encodeURIComponent(body);
+    panel.hidden = false;
+    email.focus();
+  }
 });
 
 const hero = one('.hero');
-if (hero) {
+if (hero && one('.hero-images', hero)) {
   const stage = one('.hero-images', hero);
   const playback = one('.hero-playback', hero);
   const photos = [one('img', stage)];
@@ -161,15 +193,21 @@ if (hero) {
 }
 
 if ('IntersectionObserver' in window && !reduce.matches) {
+  // Reveal once, then stop watching: content never hides again once seen.
   const reveal = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) target.classList.toggle('in-view',isIntersecting);
-  }, { rootMargin:'0px 0px 4% 0px',threshold:.06 });
+    for (const { target, isIntersecting } of entries) if (isIntersecting) {
+      target.classList.add('in-view');
+      reveal.unobserve(target);
+    }
+  }, { rootMargin:'0px 0px 15% 0px', threshold:0 });
   for (const element of all('main [data-reveal]')) {
     if (element.closest('[data-carousel]')) continue;
+    if (element.getBoundingClientRect().top < innerHeight * 1.1) continue;
     element.classList.add('reveal-ready');
-    element.classList.toggle('in-view',element.getBoundingClientRect().top < innerHeight);
     reveal.observe(element);
   }
+  // Safety net: if anything is still hidden after 2.5s, show it.
+  setTimeout(() => all('.reveal-ready:not(.in-view)').forEach(el => el.classList.add('in-view')), 2500);
 }
 
 const story = one('.expansion');
@@ -192,60 +230,6 @@ if (story) {
   addEventListener('resize', queueExpansion);
   updateExpansion();
 }
-
-const wheelOnly = matchMedia('(any-pointer: fine)');
-let inertiaFrame = 0;
-let wheelTarget = 0;
-let wheelFrameTime = 0;
-function cancelInertia() {
-  cancelAnimationFrame(inertiaFrame);
-  inertiaFrame = 0;
-}
-function easeWheel(now) {
-  const remaining = wheelTarget - scrollY;
-  if (reduce.matches || remaining === 0) {
-    cancelInertia();
-    return;
-  }
-
-  const elapsed = Math.min(50, Math.max(1, now - wheelFrameTime));
-  wheelFrameTime = now;
-  const fraction = 1 - Math.exp(-elapsed / 148);
-  const distance = Math.abs(remaining);
-  const step = distance <= 2 ? distance : Math.max(1, Math.round(distance * fraction));
-  const previous = scrollY;
-  scrollBy({top: Math.sign(remaining) * step, behavior: 'instant'});
-  if (scrollY !== previous && scrollY !== wheelTarget) {
-    inertiaFrame = requestAnimationFrame(easeWheel);
-  } else {
-    cancelInertia();
-  }
-}
-addEventListener('wheel', event => {
-  if (!event.cancelable || !wheelOnly.matches || reduce.matches || event.ctrlKey || event.shiftKey ||
-      Math.abs(event.deltaX) >= Math.abs(event.deltaY) || event.deltaMode === 2 || quote.open || one('.photo-dialog[open]') ||
-      event.target.closest('textarea, select, .mega')) {
-    cancelInertia();
-    return;
-  }
-  const delta = event.deltaY * (event.deltaMode === 1 ? 16 : 1);
-  const limit = document.documentElement.scrollHeight - innerHeight;
-  if ((delta < 0 && scrollY <= 0) || (delta > 0 && scrollY >= limit)) {
-    cancelInertia();
-    return;
-  }
-  event.preventDefault();
-  const pending = wheelTarget - scrollY;
-  const continues = inertiaFrame && Math.sign(pending) === Math.sign(delta);
-  const base = continues ? scrollY + Math.sign(pending) * Math.min(Math.abs(pending), 180) : scrollY;
-  wheelTarget = Math.round(Math.max(0, Math.min(limit, base + delta)));
-  const immediate = wheelTarget - scrollY;
-  scrollBy({top: Math.sign(immediate) * Math.max(1, Math.round(Math.abs(immediate)*.34)), behavior:'instant'});
-  cancelInertia();
-  wheelFrameTime = performance.now();
-  inertiaFrame = requestAnimationFrame(easeWheel);
-}, { passive: false });
-for (const name of ['pointerdown','keydown','hashchange','touchstart']) addEventListener(name,cancelInertia,{ passive: true });
 
 const filters = one('[data-filters]');
 if (filters) {

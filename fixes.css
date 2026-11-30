@@ -1,0 +1,71 @@
+/* Shared fixes for both demos — loaded after each demo's style.css */
+
+/* 1. Header: one solid full-width bar pinned to the top.
+      Replaces the floating rounded pill that let page content show around it on scroll. */
+.mast, .studio-mast, body:has(.hero) .mast, body:has(.hero) .studio-mast {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--exhibit-ink, #262626) !important;
+  border-bottom: 1px solid #ffffff1f;
+  margin-bottom: 0 !important;
+  box-shadow: 0 1px 0 #0000001a;
+}
+body:has(.hero) .mast::before { display: none !important; }
+.studio-mast .mast-inner, body:has(.hero) .studio-mast .mast-inner {
+  background: none !important; border: 0 !important; border-radius: 0 !important;
+  margin-top: 0 !important; padding-inline: 0 !important; min-height: 72px;
+  backdrop-filter: none !important; box-shadow: none !important;
+}
+.hero-inner { padding-top: 46px !important; }
+.hero::before { display: none; }
+html { scroll-padding-top: 84px; }
+
+/* 2. "Get a Quote" stays on one line */
+.mast .btn, .studio-mast .mast-actions > .btn { white-space: nowrap; }
+
+/* 3. Product photos: show the whole machine, never cropped, on a consistent neutral plate */
+.product-studio .product-photo-frame {
+  --pad: clamp(14px, 2.5vw, 36px);
+  position: relative !important; aspect-ratio: 4 / 3 !important; overflow: hidden; padding: 0 !important; min-height: 0 !important;
+}
+.product-studio .product-photo-frame .product-image {
+  position: absolute !important; top: var(--pad); left: var(--pad);
+  width: calc(100% - 2 * var(--pad)) !important; height: calc(100% - 2 * var(--pad)) !important;
+  max-height: none !important; object-fit: contain !important; object-position: center !important;
+}
+
+/* 4. Scroll reveals: content that never gets animated is simply visible */
+[data-reveal]:not(.reveal-ready) { opacity: 1; transform: none; }
+
+/* 5. Quote form status line */
+.quote-status { margin: 12px 0 0; font-weight: 650; }
+.quote-status[data-state="ok"] { color: #1d7a3a; }
+.quote-status[data-state="error"] { color: #b3261e; }
+
+/* 6. About / Contact pages */
+.info-page .info-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(28px, 5vw, 80px); padding-block: clamp(40px, 6vw, 90px); align-items: start; }
+.info-page .about-grid { grid-template-columns: 1.05fr 1fr; align-items: center; }
+.info-page h2 { font-size: clamp(2rem, 3.6vw, 3.4rem); margin-bottom: .45em; }
+.info-page .lead { font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.5; }
+.info-page .actions { margin-top: 26px; }
+.info-page .btn-ghost { background: transparent; color: inherit; border: 1px solid currentColor; }
+.contact-list { display: grid; gap: 0; margin: 26px 0 0; }
+.contact-list > div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid #0000001f; }
+.contact-list dt { font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; opacity: .7; padding-top: 3px; }
+.contact-list dd { margin: 0; font-size: 1.1rem; }
+.contact-list address { font-style: normal; }
+.contact-list a { text-decoration: underline; text-underline-offset: 4px; }
+.info-form { background: #fff; padding: clamp(20px, 3vw, 40px); border-radius: 10px; box-shadow: 0 1px 0 #0000000f, 0 20px 50px -30px #0005; }
+.info-form .form-title { font-size: clamp(1.6rem, 2.4vw, 2.2rem); }
+.info-form .dialog-heading { display: none; }
+.info-photo { margin: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; }
+.info-photo img { width: 100%; height: 100%; object-fit: cover; }
+.info-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding-bottom: clamp(50px, 7vw, 100px); }
+.info-cards a { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 5; color: #fff; display: block; }
+.info-cards img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.info-cards a:hover img { transform: scale(1.05); }
+.info-cards span { position: absolute; inset: auto 0 0; padding: 40px 16px 14px; background: linear-gradient(#0000, #000b); font-weight: 700; }
+@media (max-width: 860px) {
+  .info-page .info-grid, .info-page .about-grid { grid-template-columns: 1fr; }
+  .info-cards { grid-template-columns: repeat(2, 1fr); }
+  .contact-list > div { grid-template-columns: 1fr; gap: 4px; }
+}

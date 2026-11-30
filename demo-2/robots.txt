@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://emy-hire-industrial-v2.vanmol7.chatgpt.site/sitemap.xml
