@@ -21,7 +21,7 @@ header img{width:180px;height:auto}
 h1{font-family:"Barlow Semi Condensed",Arial,sans-serif;font-weight:800;font-size:clamp(2.6rem,6vw,5rem);line-height:1;letter-spacing:.01em;margin:0 0 14px}
 h1 span{color:var(--cyan)}
 .lede{color:#cfcfcf;font-size:clamp(1rem,1.6vw,1.2rem);max-width:52ch;margin:0 0 44px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,32px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
 .card{display:flex;flex-direction:column;background:#262626;border:1px solid #ffffff1f;border-radius:14px;overflow:hidden;transition:transform .35s cubic-bezier(.22,.7,.25,1),border-color .35s,box-shadow .35s}
 .card:hover,.card:focus-visible{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 20px 40px #0008}
 .card:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
@@ -38,7 +38,7 @@ h1 span{color:var(--cyan)}
 .cta b{background:var(--cyan);color:#111;padding:11px 20px;border-radius:999px;transition:background .2s}
 .card:hover .cta b{background:#fff}
 footer{margin-top:48px;color:#8a8a8a;font-size:.85rem}
-@media(max-width:760px){.grid{grid-template-columns:1fr}header img{width:140px}}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:680px){.grid{grid-template-columns:1fr}header img{width:140px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -50,7 +50,7 @@ footer{margin-top:48px;color:#8a8a8a;font-size:.85rem}
   </header>
 
   <h1>Choose a <span>design</span></h1>
-  <p class="lede">Two directions for the new EMY Hire website. Pick one to explore the full site: homepage, equipment catalogue, product pages, about and contact.</p>
+  <p class="lede">Three directions for the new EMY Hire website. Pick one to explore the full site: homepage, equipment catalogue, product pages, about and contact.</p>
 
   <div class="grid">
     <a class="card" href="/demo-1/">
@@ -76,6 +76,18 @@ footer{margin-top:48px;color:#8a8a8a;font-size:.85rem}
         <p>Sepia photography with warm charcoal and cool light sections, slab-serif headings and logo-blue buttons. Softer and more editorial.</p>
         <div class="swatches" aria-hidden="true"><i style="background:#282521"></i><i style="background:#c8a46a"></i><i style="background:#eef2f5"></i><i style="background:#39b4ff"></i></div>
         <div class="cta"><span>View the site</span><b>Open Demo 2 →</b></div>
+      </div>
+    </a>
+    <a class="card" href="/demo-3/">
+      <div class="thumb">
+        <span class="num">Demo 3</span>
+        <img src="/previews/demo-3.webp?v=1" alt="Preview of Demo 3: full-screen photography with a diggers-by-weight guide" width="960" height="520">
+      </div>
+      <div class="body">
+        <h2>Immersive</h2>
+        <p>A new layout built on big parallax photography, with a scroll-through “diggers by weight” guide. Warm charcoal, cool greys and logo blue.</p>
+        <div class="swatches" aria-hidden="true"><i style="background:#1f1c18"></i><i style="background:#eef2f5"></i><i style="background:#39b4ff"></i><i style="background:#c8a46a"></i></div>
+        <div class="cta"><span>View the site</span><b>Open Demo 3 →</b></div>
       </div>
     </a>
   </div>

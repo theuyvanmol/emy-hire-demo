@@ -1,8 +1,7 @@
 (function () {
-  var m = location.pathname.match(/^\/demo-(1|2)(\/.*)?$/);
+  var m = location.pathname.match(/^\/demo-(1|2|3)(\/.*)?$/);
   if (!m) return;
   var cur = m[1], rest = m[2] || '/';
-  var other = cur === '1' ? '2' : '1';
   var css = '#demo-switch{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:4px;padding:5px;background:#111111e6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #ffffff2a;border-radius:999px;box-shadow:0 8px 24px #0006;font:600 13px/1 "Instrument Sans",Arial,sans-serif;color:#fff}' +
     '#demo-switch a{color:#fff;text-decoration:none;padding:8px 13px;border-radius:999px;white-space:nowrap}' +
     '#demo-switch a:hover{background:#ffffff1f}' +
@@ -18,7 +17,7 @@
   function link(n) {
     return '<a href="/demo-' + n + rest + location.search + location.hash + '"' + (n === cur ? ' aria-current="page"' : '') + '>Demo ' + n + '</a>';
   }
-  bar.innerHTML = '<span class="ds-cur">Demo ' + cur + '</span><a class="ds-home" href="/">← All demos</a>' + link('1') + link('2') +
+  bar.innerHTML = '<span class="ds-cur">Demo ' + cur + '</span><a class="ds-home" href="/">← All demos</a>' + link('1') + link('2') + link('3') +
     '<button type="button" aria-label="Minimise switcher" title="Minimise">–</button>';
   var toggle = bar.querySelector('button');
   function setMin(min) {
