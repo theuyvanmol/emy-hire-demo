@@ -108,9 +108,9 @@ if (hero && one('.hero-images', hero)) {
   const playback = one('.hero-playback', hero);
   const photos = [one('img', stage)];
   const sources = [
-    ['/demo-2/assets/campaign-access.webp', '/demo-2/assets/campaign-access-820.webp', 1586],
-    ['/demo-2/assets/campaign-dumper.webp', '/demo-2/assets/campaign-dumper-820.webp', 1586],
-    ['/demo-2/assets/site.webp']
+    ['/demo-2/assets/sepia-story-move.webp', '/demo-2/assets/sepia-story-move-small.webp', 1440],
+    ['/demo-2/assets/sepia-hero-access.webp'],
+    ['/demo-2/assets/sepia-dumpers.webp']
   ];
   let active = 0;
   let timer;
